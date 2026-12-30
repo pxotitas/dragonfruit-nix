@@ -16,6 +16,8 @@ concurrency:
 jobs:
   nix:
     runs-on: ubuntu-24.04
+    env:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -25,10 +27,10 @@ jobs:
             experimental-features = nix-command flakes
 
       - uses: cachix/cachix-action@v15
-        if: ${{ secrets.CACHIX_AUTH_TOKEN != '' }}
+        if: ${{ env.CACHIX_AUTH_TOKEN != '' }}
         with:
           name: dragonfruit
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          authToken: ${{ env.CACHIX_AUTH_TOKEN }}
 
       - name: build package
         run: nix build .#dragonfruit --print-build-logs
