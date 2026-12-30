@@ -25,7 +25,7 @@ let
     owner = "binbuf";
     repo = "dragonfruit";
     rev = "ca90ae4af90dad9be5b6231ebd70043e9c6131ed";
-    hash = lib.fakeHash;
+    hash = "sha256-+FDZtjwQVPTURgwx9Zr0fMJXCTgMpkobCGVHlFKHIT8=";
   };
 in
 rustPlatform.buildRustPackage {
