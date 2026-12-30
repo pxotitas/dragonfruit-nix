@@ -38,6 +38,10 @@ rustPlatform.buildRustPackage {
   cargoBuildFlags = [ "--workspace" ];
   doCheck = false;
 
+  # Keep buildRustPackage's Cargo phase separate from the CMake build.
+  dontUseCmakeConfigure = true;
+  dontUseCmakeBuild = true;
+
   nativeBuildInputs = [
     cmake
     ninja
