@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage {
 
   inherit src;
 
-  cargoHash = lib.fakeHash;
+  cargoHash = "sha256-zWgjjmOezwao9496bWiDM82THl9wqeLzoPNHwpGoBqE=";
   cargoBuildFlags = [ "--workspace" ];
   doCheck = false;
 
