@@ -41,6 +41,7 @@ rustPlatform.buildRustPackage {
   # Keep buildRustPackage's Cargo phase separate from the CMake build.
   dontUseCmakeConfigure = true;
   dontUseCmakeBuild = true;
+  dontUseNinjaBuild = true;
 
   nativeBuildInputs = [
     cmake
