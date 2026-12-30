@@ -10,7 +10,7 @@
 , wayland
 , libdrm
 , libinput
-, libseat
+, seatd
 , systemd
 , udev
 , mesa
@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage {
     wayland
     libdrm
     libinput
-    libseat
+    seatd
     systemd
     udev
     mesa
